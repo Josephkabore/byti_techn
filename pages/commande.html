@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Validation de commande - BYTI Technologie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="../index.html">BYTI Technologie</a>
+    </div>
+</nav>
+
+<!-- Titre -->
+<section class="py-4 bg-light">
+    <div class="container text-center">
+        <h1 class="fw-bold text-primary">🧾 Validation de la commande</h1>
+        <p>Vérifiez votre panier et renseignez vos informations</p>
+    </div>
+</section>
+
+<!-- Contenu -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- Résumé Panier -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="mb-3">🛒 Résumé du panier</h4>
+
+                        <ul class="list-group mb-3" id="resume-panier">
+                            <!-- Produits injectés par JS -->
+                        </ul>
+
+                        <h5 class="text-end">
+                            Total : <span class="text-primary fw-bold" id="total">0 FCFA</span>
+                        </h5>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire Commande -->
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="mb-3">📦 Informations client</h4>
+
+                        <form id="commandeForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nom complet</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Téléphone</label>
+                                <input type="tel" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Adresse</label>
+                                <textarea class="form-control" rows="3" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100">
+                                ✅ Confirmer la commande
+                            </button>
+                        </form>
+
+                        <div id="message" class="alert alert-success mt-3 d-none">
+                            🎉 Commande validée avec succès !
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-3 text-center">
+    &copy; 2026 BYTI Technologie
+</footer>
+<!-- script -->
+<script>
+    // Lire le panier en prenant en charge l'ancienne clé "panier" et la nouvelle "byti_panier"
+    const _rawPanier = localStorage.getItem("byti_panier") || localStorage.getItem("panier");
+    let panier = _rawPanier ? JSON.parse(_rawPanier) : [];
+    let resume = document.getElementById("resume-panier");
+    let totalSpan = document.getElementById("total");
+
+    function afficherResume() {
+        resume.innerHTML = "";
+        let total = 0;
+
+        if (panier.length === 0) {
+            resume.innerHTML = "<li class='list-group-item text-center'>Panier vide</li>";
+            return;
+        }
+
+        panier.forEach(p => {
+            total += p.prix * p.quantite;
+
+            resume.innerHTML += `
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>${p.nom} x ${p.quantite}</span>
+                    <span>${(p.prix * p.quantite).toLocaleString()} FCFA</span>
+                </li>
+            `;
+        });
+
+        totalSpan.textContent = total.toLocaleString() + " FCFA";
+    }
+
+    afficherResume();
+
+    document.getElementById("commandeForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        if (panier.length === 0) {
+            alert("Votre panier est vide");
+            return;
+        }
+
+        // Récupération des infos du formulaire
+        let nom = document.getElementById("nom")?.value || this.querySelector("input[type='text']").value;
+        let tel = document.getElementById("telephone")?.value || this.querySelector("input[type='tel']").value;
+        let adresse = document.getElementById("adresse")?.value || this.querySelector("textarea").value;
+
+        // Construction du message WhatsApp
+        let message = "🛒 Nouvelle commande BYTI Technologie\n\n";
+
+        panier.forEach(p => {
+            message += `• ${p.nom} x ${p.quantite} = ${(p.prix * p.quantite).toLocaleString()} FCFA\n`;
+        });
+
+        let total = panier.reduce((s, p) => s + p.prix * p.quantite, 0);
+
+        message += `\n💰 Total : ${total.toLocaleString()} FCFA\n`;
+        message += `\n👤 Client : ${nom}\n📞 Téléphone : ${tel}\n📍 Adresse : ${adresse}`;
+
+        let numeroWhatsApp = "22674114004"; // 🔴 METS TON NUMÉRO ICI
+        let url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(message);
+
+        // Nettoyage panier (supprimer les deux clés pour compatibilité)
+        localStorage.removeItem("byti_panier");
+        localStorage.removeItem("panier");
+
+        // 👉 REDIRECTION DIRECTE VERS WHATSAPP
+        window.location.href = url;
+    });
+</script>
+
+
+</body>
+</html>

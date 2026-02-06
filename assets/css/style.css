@@ -1,0 +1,389 @@
+/* =========================
+   VARIABLES DE COULEURS
+========================= */
+:root {
+    --blue-main: #0d6efd;   /* Bleu principal */
+    --red-main: #dc3545;    /* Rouge accent */
+    --dark-main: #1c1c1c;
+    --light-bg: #f8f9fa;
+}
+
+/* =========================
+   ANIMATIONS GLOBALES
+========================= */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes slideInHero {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-color: var(--light-bg);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    background-color: var(--blue-main) !important;
+    animation: fadeInDown 0.8s ease-out;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Aligner le menu à gauche */
+.navbar-collapse {
+    justify-content: flex-start !important;
+}
+
+/* Espacement entre logo et menu */
+.navbar-brand {
+    margin-right: 40px;
+}
+
+/* Liens du menu */
+.navbar-nav .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    margin-right: 20px;
+    position: relative;
+    transition: color 0.3s ease;
+    animation: fadeInDown 1s ease-out backwards;
+}
+
+.navbar-nav .nav-item:nth-child(1) .nav-link { animation-delay: 0.1s; }
+.navbar-nav .nav-item:nth-child(2) .nav-link { animation-delay: 0.2s; }
+.navbar-nav .nav-item:nth-child(3) .nav-link { animation-delay: 0.3s; }
+.navbar-nav .nav-item:nth-child(4) .nav-link { animation-delay: 0.4s; }
+.navbar-nav .nav-item:nth-child(5) .nav-link { animation-delay: 0.5s; }
+
+/* Underline animation au hover */
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--red-main);
+    transition: width 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+    overflow: hidden;
+}
+
+#hero {
+    /* overlay gradient (top) + local image (si présent) + fallback remote image */
+    background-image: linear-gradient(135deg, rgba(13,110,253,0.85), rgba(220,53,69,0.85)), url('../images/phone-bg.jpg'), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1600&q=80');
+    background-blend-mode: overlay;
+    background-size: cover;
+    background-position: center center;
+    color: #fff;
+    overflow: hidden;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+#hero .carousel-item {
+    animation: slideInHero 1s ease-out;
+}
+
+#hero h1 {
+    color: #fff;
+    animation: fadeInDown 1s ease-out;
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+#hero .lead {
+    animation: fadeInUp 1.2s ease-out;
+    font-size: 1.25rem;
+}
+
+#hero .col-md-6:first-child {
+    animation: fadeInLeft 1s ease-out;
+}
+
+#hero .col-md-6:last-child {
+    animation: fadeInRight 1s ease-out;
+}
+
+#hero img {
+    animation: float 3s ease-in-out infinite;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    max-width: 100%;
+}
+
+#hero .btn-primary {
+    background-color: var(--red-main);
+    border: none;
+    animation: fadeInUp 1.4s ease-out;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    padding: 12px 30px;
+}
+
+#hero .btn-primary:hover {
+    background-color: #b52a37;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(220, 53, 69, 0.28);
+}
+
+@media (max-width: 767px) {
+    #hero .col-md-6:last-child { display: none; }
+    #hero { min-height: 50vh; }
+    #hero h1 { font-size: 2rem; }
+}
+#categories h2 {
+    animation: fadeInUp 0.8s ease-out;
+    font-weight: 700;
+    color: var(--dark-main);
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+#categories h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-main), var(--red-main));
+    border-radius: 2px;
+    animation: slideInWidth 0.8s ease-out 0.3s backwards;
+}
+
+@keyframes slideInWidth {
+    from {
+        width: 0;
+    }
+    to {
+        width: 60px;
+    }
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+#categories {
+    padding: 60px 0;
+    animation: fadeInUp 1s ease-out;
+    margin-top: 50px;
+    border-top: 3px solid var(--red-main);
+}
+
+#categories h2 {
+    animation: fadeInUp 0.8s ease-out;
+    font-weight: 700;
+    color: var(--dark-main);
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+#categories h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-main), var(--red-main));
+    border-radius: 2px;
+    animation: slideInWidth 0.8s ease-out 0.3s backwards;
+}
+
+.category-card {
+    border: none;
+    border-radius: 12px;
+    background: white;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.8s ease-out backwards;
+}
+
+.col-md-4:nth-child(1) .category-card { animation-delay: 0.2s; }
+.col-md-4:nth-child(2) .category-card { animation-delay: 0.4s; }
+.col-md-4:nth-child(3) .category-card { animation-delay: 0.6s; }
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+    z-index: 1;
+}
+
+.category-card:hover::before {
+    left: 100%;
+}
+
+.category-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(13, 110, 253, 0.2);
+}
+
+.category-card i {
+    color: var(--blue-main);
+    animation: float 2s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.category-card:hover i {
+    color: var(--red-main);
+    transform: scale(1.1);
+}
+
+.category-card h5 {
+    animation: fadeInUp 0.8s ease-out backwards;
+    font-weight: 600;
+    color: var(--dark-main);
+}
+
+.col-md-4:nth-child(1) .category-card h5 { animation-delay: 0.3s; }
+.col-md-4:nth-child(2) .category-card h5 { animation-delay: 0.5s; }
+.col-md-4:nth-child(3) .category-card h5 { animation-delay: 0.7s; }
+
+.category-card .btn-outline-primary {
+    border-color: var(--blue-main);
+    color: var(--blue-main);
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.category-card .btn-outline-primary:hover {
+    background-color: var(--red-main);
+    border-color: var(--red-main);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background-color: var(--dark-main);
+    animation: fadeInUp 1s ease-out;
+    margin-top: 50px;
+    border-top: 3px solid var(--red-main);
+    color: #fff;
+    padding: 50px 0 20px;
+}
+
+footer h5 {
+    color: var(--red-main);
+    animation: fadeInUp 1.2s ease-out;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+footer p {
+    animation: fadeInUp 1.3s ease-out;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+footer a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--red-main);
+}
+
+footer .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 30px;
+    padding-top: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 0.9rem;
+}
+
